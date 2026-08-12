@@ -241,20 +241,6 @@ RESENHA_APP/
 
 ---
 
-## 📊 Status
-
-**🟡 Em desenvolvimento**
-
-Atualmente o projeto está em fase de **prototipação e apresentação acadêmica**.
-
-```text
-[██████░░░░] 60% — Protótipo
-```
-
-> O objetivo é evoluir o projeto futuramente para uma aplicação funcional.
-
----
-
 ## 🤝 Contribuição
 
 Durante a fase de desenvolvimento, novas funcionalidades e melhorias poderão ser adicionadas ao projeto.
