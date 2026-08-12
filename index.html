@@ -138,21 +138,21 @@
           <strong>Criar party</strong>
           <span>Chama a galera</span>
         </button>
-        <button type="button" class="quick__item">
+        <button type="button" class="quick__item" data-goto="compass">
           <span class="quick__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-2 5-5 2 2-5 5-2Z"/></svg>
           </span>
           <strong>Bússola</strong>
           <span>Ache seus amigos</span>
         </button>
-        <button type="button" class="quick__item">
+        <button type="button" class="quick__item" data-goto="tickets">
           <span class="quick__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v2a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-2a2 2 0 0 1 0-6V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v2Z"/><path d="M13 5v3M13 16v3"/></svg>
           </span>
           <strong>Ingressos</strong>
           <span>Seus tickets</span>
         </button>
-        <button type="button" class="quick__item">
+        <button type="button" class="quick__item" data-goto="calendar">
           <span class="quick__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
           </span>
@@ -163,12 +163,18 @@
     </section>
 
     <!-- ===== bússola digital (elemento assinatura) ===== -->
-    <section class="compass">
+    <section class="compass" data-compass-widget>
       <div class="compass__text">
         <span class="section-head__label">BÚSSOLA DIGITAL</span>
         <h2 class="compass__title">Ache a galera no meio da multidão</h2>
         <p class="compass__body">Ativa a bússola quando chegar na festa e vê a distância e a direção de cada amigo, em tempo real.</p>
-        <button type="button" class="btn btn--primary">Ativar bússola</button>
+        <div class="compass__actions">
+          <button type="button" class="btn btn--primary" data-compass-activate>Ativar bússola</button>
+          <button type="button" class="compass__link" data-goto="compass">
+            Ver bússola completa
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
       </div>
 
       <div class="compass__radar" aria-hidden="true">
@@ -213,7 +219,7 @@
       <section class="profile-header">
         <div class="avatar-frame">
           <img
-            src="foto_perfil.jpg"
+            src="Imagens/foto_perfil.jpg"
             alt="Foto de perfil de Monge Shaolin"
             class="avatar-frame__img"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
@@ -222,11 +228,11 @@
 
         <h1 class="profile-name">Monge Shaolin</h1>
         <p class="profile-handle">@monge.shaolin</p>
-        <p class="profile-bio">Sempre em busca da próxima resenha. 🎉</p>
+        <p class="profile-bio">Sempre em busca da próxima resenha...</p>
 
         <span class="profile-verified">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          E-mail .edu verificado
+          E-mail:shaolin_games53@templobudista.com
         </span>
       </section>
 
@@ -250,9 +256,9 @@
           <span class="section-head__label">CONQUISTAS</span>
         </div>
         <div class="profile-chips">
-          <span class="chip chip--pink">🌙 Notívago</span>
-          <span class="chip chip--orange">🎧 Anfitrião</span>
-          <span class="chip chip--cyan">🥋 Calouro 2024</span>
+          <span class="chip chip--pink">🌙 Noturno</span>
+          <span class="chip chip--orange">🧩 Autista</span>
+          <span class="chip chip--cyan">🥋 Krav_maga</span>
         </div>
       </section>
 
@@ -269,7 +275,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
         </button>
 
-        <button type="button" class="profile-menu__item">
+        <button type="button" class="profile-menu__item" data-goto="compass">
           <span class="profile-menu__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-2 5-5 2 2-5 5-2Z"/></svg>
           </span>
@@ -305,6 +311,312 @@
     </div>
     <!-- fim da tela de usuário -->
 
+    <!-- ===== tela do calendário ===== -->
+    <div id="view-calendar" class="view is-hidden">
+
+      <section class="subview-head">
+        <p class="eyebrow">SUA AGENDA</p>
+        <h1 class="subview-head__title">Calendário</h1>
+        <p class="subview-head__subtitle">Todas as resenhas marcadas pra esse mês, num só lugar.</p>
+      </section>
+
+      <section class="cal-card">
+        <div class="cal-card__head">
+          <button type="button" class="cal-nav" aria-label="Mês anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+          </button>
+          <span class="cal-card__month">AGOSTO 2026</span>
+          <button type="button" class="cal-nav" aria-label="Próximo mês">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="cal-grid cal-grid--labels" aria-hidden="true">
+          <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+        </div>
+
+        <div class="cal-grid" role="grid" aria-label="Dias de agosto">
+          <button type="button" class="cal-day" disabled aria-hidden="true"></button>
+          <button type="button" class="cal-day" disabled aria-hidden="true"></button>
+          <button type="button" class="cal-day" disabled aria-hidden="true"></button>
+          <button type="button" class="cal-day" disabled aria-hidden="true"></button>
+          <button type="button" class="cal-day" disabled aria-hidden="true"></button>
+          <button type="button" class="cal-day" disabled aria-hidden="true"></button>
+          <button type="button" class="cal-day">1</button>
+
+          <button type="button" class="cal-day">2</button>
+          <button type="button" class="cal-day">3</button>
+          <button type="button" class="cal-day">4</button>
+          <button type="button" class="cal-day">5</button>
+          <button type="button" class="cal-day">6</button>
+          <button type="button" class="cal-day">7</button>
+          <button type="button" class="cal-day">8</button>
+
+          <button type="button" class="cal-day">9</button>
+          <button type="button" class="cal-day">10</button>
+          <button type="button" class="cal-day">11</button>
+          <button type="button" class="cal-day is-today" data-has-event>12</button>
+          <button type="button" class="cal-day">13</button>
+          <button type="button" class="cal-day" data-has-event>14</button>
+          <button type="button" class="cal-day">15</button>
+
+          <button type="button" class="cal-day">16</button>
+          <button type="button" class="cal-day">17</button>
+          <button type="button" class="cal-day">18</button>
+          <button type="button" class="cal-day">19</button>
+          <button type="button" class="cal-day" data-has-event>20</button>
+          <button type="button" class="cal-day">21</button>
+          <button type="button" class="cal-day" data-has-event>22</button>
+
+          <button type="button" class="cal-day">23</button>
+          <button type="button" class="cal-day">24</button>
+          <button type="button" class="cal-day">25</button>
+          <button type="button" class="cal-day">26</button>
+          <button type="button" class="cal-day">27</button>
+          <button type="button" class="cal-day" data-has-event>28</button>
+          <button type="button" class="cal-day">29</button>
+
+          <button type="button" class="cal-day">30</button>
+          <button type="button" class="cal-day">31</button>
+          <button type="button" class="cal-day" disabled aria-hidden="true"></button>
+          <button type="button" class="cal-day" disabled aria-hidden="true"></button>
+          <button type="button" class="cal-day" disabled aria-hidden="true"></button>
+          <button type="button" class="cal-day" disabled aria-hidden="true"></button>
+          <button type="button" class="cal-day" disabled aria-hidden="true"></button>
+        </div>
+      </section>
+
+      <section class="cal-agenda">
+        <div class="section-head">
+          <span class="section-head__label">PRÓXIMOS EVENTOS</span>
+          <span class="section-head__count">5 esse mês</span>
+        </div>
+
+        <div class="event-row-list">
+
+          <article class="event-row event-row--pink">
+            <div class="event-row__date"><span class="event-row__date-num">12</span><span class="event-row__date-month">AGO</span></div>
+            <div class="event-row__info">
+              <h3>Calourada do Bloco K</h3>
+              <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bloco K · Quadra 3</p>
+            </div>
+            <div class="event-row__time">21h30</div>
+          </article>
+
+          <article class="event-row event-row--cyan">
+            <div class="event-row__date"><span class="event-row__date-num">14</span><span class="event-row__date-month">AGO</span></div>
+            <div class="event-row__info">
+              <h3>Feira de Intercâmbio</h3>
+              <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Centro de Convivência</p>
+            </div>
+            <div class="event-row__time">14h</div>
+          </article>
+
+          <article class="event-row event-row--orange">
+            <div class="event-row__date"><span class="event-row__date-num">20</span><span class="event-row__date-month">AGO</span></div>
+            <div class="event-row__info">
+              <h3>Show acústico — Bar do Zé</h3>
+              <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Rua das Palmeiras, 88</p>
+            </div>
+            <div class="event-row__time">19h</div>
+          </article>
+
+          <article class="event-row event-row--cyan">
+            <div class="event-row__date"><span class="event-row__date-num">22</span><span class="event-row__date-month">AGO</span></div>
+            <div class="event-row__info">
+              <h3>Sunset Vol. 2</h3>
+              <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Ed. Norte · Cobertura</p>
+            </div>
+            <div class="event-row__time">18h</div>
+          </article>
+
+          <article class="event-row event-row--pink">
+            <div class="event-row__date"><span class="event-row__date-num">28</span><span class="event-row__date-month">AGO</span></div>
+            <div class="event-row__info">
+              <h3>Aniversário da Duda</h3>
+              <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Ap 302 · Bloco C</p>
+            </div>
+            <div class="event-row__time">20h</div>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+    <!-- fim da tela do calendário -->
+
+    <!-- ===== tela da bússola ===== -->
+    <div id="view-compass" class="view is-hidden">
+
+      <section class="subview-head">
+        <p class="eyebrow">BÚSSOLA DIGITAL</p>
+        <h1 class="subview-head__title">Ache a galera</h1>
+        <p class="subview-head__subtitle">Ative sua localização pra ver a distância e a direção de cada amigo, em tempo real, no meio da festa.</p>
+      </section>
+
+      <section class="compass-page" data-compass-widget>
+        <div class="compass__radar">
+          <div class="radar">
+            <div class="radar__ticks"></div>
+            <div class="radar__ring radar__ring--1"></div>
+            <div class="radar__ring radar__ring--2"></div>
+            <div class="radar__sweep"></div>
+
+            <span class="radar__cardinal radar__cardinal--n">N</span>
+            <span class="radar__cardinal radar__cardinal--e">L</span>
+            <span class="radar__cardinal radar__cardinal--s">S</span>
+            <span class="radar__cardinal radar__cardinal--w">O</span>
+
+            <div class="radar__pin" style="--angle:-35deg; --radius:52px;">
+              <span class="radar__avatar radar__avatar--pink">B</span>
+              <span class="radar__tag">Bia · 12m</span>
+            </div>
+            <div class="radar__pin" style="--angle:75deg; --radius:88px;">
+              <span class="radar__avatar radar__avatar--orange">L</span>
+              <span class="radar__tag">Léo · 40m</span>
+            </div>
+            <div class="radar__pin" style="--angle:165deg; --radius:70px;">
+              <span class="radar__avatar radar__avatar--pink">D</span>
+              <span class="radar__tag">Duda · 25m</span>
+            </div>
+
+            <div class="radar__you">
+              <span class="radar__you-dot"></span>
+              <span class="radar__tag">você</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn--primary" data-compass-activate>Ativar bússola</button>
+        <p class="compass-page__hint">Sua localização só é compartilhada com amigos que também ativaram a bússola.</p>
+      </section>
+
+      <section class="compass-friends">
+        <div class="section-head">
+          <span class="section-head__label">PERTO DE VOCÊ</span>
+          <span class="section-head__count">3 amigos</span>
+        </div>
+
+        <div class="friend-list">
+
+          <div class="friend-row">
+            <span class="friend-row__avatar friend-row__avatar--pink">B</span>
+            <div class="friend-row__info">
+              <strong>Bia</strong>
+              <span>12m de distância · Calourada do Bloco K</span>
+            </div>
+            <button type="button" class="friend-row__ping" aria-label="Chamar Bia">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg>
+            </button>
+          </div>
+
+          <div class="friend-row">
+            <span class="friend-row__avatar friend-row__avatar--orange">L</span>
+            <div class="friend-row__info">
+              <strong>Léo</strong>
+              <span>40m de distância · Calourada do Bloco K</span>
+            </div>
+            <button type="button" class="friend-row__ping" aria-label="Chamar Léo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg>
+            </button>
+          </div>
+
+          <div class="friend-row">
+            <span class="friend-row__avatar friend-row__avatar--pink">D</span>
+            <div class="friend-row__info">
+              <strong>Duda</strong>
+              <span>25m de distância · Calourada do Bloco K</span>
+            </div>
+            <button type="button" class="friend-row__ping" aria-label="Chamar Duda">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+    <!-- fim da tela da bússola -->
+
+    <!-- ===== tela de ingressos ===== -->
+    <div id="view-tickets" class="view is-hidden">
+
+      <section class="subview-head">
+        <p class="eyebrow">SEUS INGRESSOS</p>
+        <h1 class="subview-head__title">Ingressos</h1>
+        <p class="subview-head__subtitle">Os ingressos que você já garantiu, prontos pra mostrar na entrada.</p>
+      </section>
+
+      <div class="ticket-tabs">
+        <button type="button" class="ticket-tab is-active" data-ticket-filter="upcoming">Próximos</button>
+        <button type="button" class="ticket-tab" data-ticket-filter="past">Usados</button>
+      </div>
+
+      <section class="ticket-list">
+
+        <article class="ticket ticket--pink" data-ticket-status="upcoming">
+          <div class="ticket__main">
+            <span class="ticket__tag">CALOURADA</span>
+            <h3 class="ticket__title">Calourada do Bloco K</h3>
+            <p class="ticket__venue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Bloco K · Quadra 3
+            </p>
+            <div class="ticket__meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Qua, 12 ago</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>21h30</span>
+            </div>
+          </div>
+          <div class="ticket__stub">
+            <div class="ticket__barcode" aria-hidden="true"></div>
+            <span class="ticket__code">RSN-48A1K</span>
+          </div>
+        </article>
+
+        <article class="ticket ticket--cyan" data-ticket-status="upcoming">
+          <div class="ticket__main">
+            <span class="ticket__tag">ANIVERSÁRIO</span>
+            <h3 class="ticket__title">Aniversário da Duda</h3>
+            <p class="ticket__venue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Ap 302 · Bloco C
+            </p>
+            <div class="ticket__meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Sex, 28 ago</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>20h</span>
+            </div>
+          </div>
+          <div class="ticket__stub">
+            <div class="ticket__barcode" aria-hidden="true"></div>
+            <span class="ticket__code">RSN-77TQ2</span>
+          </div>
+        </article>
+
+        <article class="ticket ticket--orange" data-ticket-status="past">
+          <div class="ticket__main">
+            <span class="ticket__used-badge">USADO</span>
+            <span class="ticket__tag">BOAS-VINDAS</span>
+            <h3 class="ticket__title">Pré-Calourada — Boas-vindas</h3>
+            <p class="ticket__venue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Quadra 3
+            </p>
+            <div class="ticket__meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Qua, 5 ago</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>20h</span>
+            </div>
+          </div>
+          <div class="ticket__stub">
+            <div class="ticket__barcode" aria-hidden="true"></div>
+            <span class="ticket__code">RSN-19PLM</span>
+          </div>
+        </article>
+
+      </section>
+
+    </div>
+    <!-- fim da tela de ingressos -->
+
     <div class="bottom-spacer" aria-hidden="true"></div>
   </main>
 
@@ -313,13 +625,13 @@
     <button type="button" class="nav__item is-active" data-nav data-view="home" aria-label="Início">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg>
     </button>
-    <button type="button" class="nav__item" data-nav aria-label="Calendário">
+    <button type="button" class="nav__item" data-nav data-view="calendar" aria-label="Calendário">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
     </button>
-    <button type="button" class="nav__item nav__item--fab" data-nav aria-label="Bússola">
+    <button type="button" class="nav__item nav__item--fab" data-nav data-view="compass" aria-label="Bússola">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-2 5-5 2 2-5 5-2Z"/></svg>
     </button>
-    <button type="button" class="nav__item" data-nav aria-label="Ingressos">
+    <button type="button" class="nav__item" data-nav data-view="tickets" aria-label="Ingressos">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v2a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-2a2 2 0 0 1 0-6V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v2Z"/></svg>
     </button>
     <button type="button" class="nav__item" data-nav data-view="profile" aria-label="Perfil">
@@ -336,34 +648,68 @@
       });
     });
 
+    // troca de tela: usada pela navegação inferior e pelos atalhos internos
+    function goToView(name) {
+      var target = document.getElementById('view-' + name);
+      if (!target) return;
+
+      document.querySelectorAll('.view').forEach(function (v) {
+        v.classList.add('is-hidden');
+      });
+      target.classList.remove('is-hidden');
+
+      document.querySelectorAll('[data-nav]').forEach(function (item) {
+        item.classList.toggle('is-active', item.getAttribute('data-view') === name);
+      });
+
+      document.querySelector('.app-shell').scrollTo?.({ top: 0 });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     // navegação inferior
     document.querySelectorAll('[data-nav]').forEach(function (item) {
       item.addEventListener('click', function () {
-        document.querySelector('.nav__item.is-active')?.classList.remove('is-active');
-        item.classList.add('is-active');
-
-        // início e perfil trocam a tela visível; os outros ícones
-        // (calendário, bússola, ingressos) ainda não têm tela própria
         var viewName = item.getAttribute('data-view');
-        if (viewName) {
-          document.querySelectorAll('.view').forEach(function (v) {
-            v.classList.add('is-hidden');
-          });
-          document.getElementById('view-' + viewName).classList.remove('is-hidden');
-          document.querySelector('.app-shell').scrollTo?.({ top: 0 });
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        if (viewName) goToView(viewName);
       });
     });
 
-    // botão "ativar bússola" dá um feedback rápido
-    var compassBtn = document.querySelector('.btn--primary');
-    if (compassBtn) {
-      compassBtn.addEventListener('click', function () {
-        compassBtn.textContent = 'Bússola ativa ✓';
-        document.querySelector('.radar')?.classList.add('is-active');
+    // atalhos internos (acesso rápido, menu do perfil, "ver bússola completa"...)
+    document.querySelectorAll('[data-goto]').forEach(function (item) {
+      item.addEventListener('click', function () {
+        goToView(item.getAttribute('data-goto'));
       });
-    }
+    });
+
+    // botão "ativar bússola" — funciona tanto na home quanto na aba própria
+    document.querySelectorAll('[data-compass-activate]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var widget = btn.closest('[data-compass-widget]');
+        var radar = widget ? widget.querySelector('.radar') : document.querySelector('.radar');
+        var isActive = radar ? radar.classList.toggle('is-active') : false;
+        btn.textContent = isActive ? 'Bússola ativa ✓' : 'Ativar bússola';
+      });
+    });
+
+    // filtro de ingressos (próximos / usados)
+    document.querySelectorAll('.ticket-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelector('.ticket-tab.is-active')?.classList.remove('is-active');
+        tab.classList.add('is-active');
+        document.querySelector('.ticket-list')?.classList.toggle(
+          'is-showing-past',
+          tab.getAttribute('data-ticket-filter') === 'past'
+        );
+      });
+    });
+
+    // seleção de dia no calendário (efeito visual; o mês é fixo por enquanto)
+    document.querySelectorAll('.cal-day:not([disabled])').forEach(function (day) {
+      day.addEventListener('click', function () {
+        document.querySelector('.cal-day.is-selected')?.classList.remove('is-selected');
+        if (!day.classList.contains('is-today')) day.classList.add('is-selected');
+      });
+    });
   </script>
 
 </body>
